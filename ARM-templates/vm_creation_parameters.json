@@ -1,0 +1,19 @@
+
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "vmName": {
+      "value": "webapp-dev01"
+    },
+    "adminUsername": {
+      "value": "webadmin"
+    },
+    "sshPublicKey": {
+      "value": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCtXG8ZyqLh7n5u9sV4v1mXo5jzl5v1u9sV4v1mXo5jz webadmin@webapp-dev01"
+    },
+    "vmSize": {
+      "value": "Standard_B2ats_v2"
+    }
+  }
+}

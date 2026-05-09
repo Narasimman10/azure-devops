@@ -1,0 +1,26 @@
+---
+inherit: ../../../shared/config-server-properties-prd-amw2-g2.yml
+services:
+  - otel-collector
+applications:
+- name: pskb-hystrix-discovery-prd
+  instances: 2
+  memory: 1024M
+  timeout: 180
+  host: pskb-hystrix-discovery-prd
+  stack: cflinuxfs4
+  buildpack: java_buildpack
+  path: ./replace-with-jar-file-name
+  env:
+    JBP_CONFIG_OPEN_TELEMETRY_JAVAAGENT: '{ repository_root: "https://artifactory.comcast.com:443/artifactory/o11ytracing-gradle-releases/", version: "+" }'
+    OTEL_METRICS_EXPORTER: otlp
+    OTEL_LOGS_EXPORTER: none
+    OTEL_TRACES_EXPORTER: otlp
+    OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+    OTEL_EXPORTER_OTLP_ENDPOINT: "https://ingest-ra-knowledgebase-platform-30236-grpc-t-usg.observability.comcast.net/"
+    OTEL_JAVAAGENT_DEBUG: false
+    OTEL_INSTRUMENTATION_MICROMETER_ENABLED: true  
+    JAVA_OPTS: "-Dotel.service.name=pskb-hystrix-discovery-prd -Dotel.resource.attributes=cf_instance_index=,cf_instance_guid=,comcast.devhub_app_id=30236,service.namespace=ra-knowledgebase-platform,cloud.provider=comcast,cloud.platform=cf,cloud.region=amw2,cloud.availability_zone=amw2-g2,deployment.environment.name=RA_KB_Platform_PRD_AMW2-G2"
+    ITRC_APP_ID: '30236'
+    MALLOC_ARENA_MAX: '2'
+    JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 17.+ } }'
